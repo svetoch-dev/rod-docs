@@ -21,6 +21,18 @@ Answer generic questions directly. For read-only Rod consultations, use steps 1 
 
 Fill the card from the user's request and repository evidence. Reference applicable instructions without repeating them. Ask only for missing information or a decision on a conflict that materially affects the card or plan.
 
+## Working repository layout
+
+Use these five sections in the working repository's root `AGENTS.md`.
+
+- **Shared Rod context** — Pin a `rod-docs` tag and direct agents to read the shared rules and repository navigation at that tag. Point to shared skills at the same tag for applicable procedures.
+- **Purpose** — State what the repository owns.
+- **Repository map** — Point to the paths and local instructions for common tasks.
+- **Local rules** — Record repository-wide constraints that agents need while working here.
+- **Checks** — Give commands for the relevant local checks and when to run them.
+
+Keep the root guide short. Put usage and parameter details in the nearest README and additional directory-specific rules in a module `AGENTS.md` where needed. Read common rules from the pinned shared source.
+
 ## KISS and YAGNI
 
 - Apply these rules to code, configuration, automation, and documentation. Reuse existing components and suitable built-ins. Choose one suitable tool per task and use its built-in integrations where they meet the need.
@@ -58,7 +70,8 @@ Accept completion after a Critic `pass` and once the acceptance criteria and app
 - Stage only changes for the task. Inspect the staged diff, run relevant checks, and group related changes in one local commit. Show the user the commit, diff, and check results before asking to push.
 - Wait for explicit approval before pushing, creating or changing a PR, merging, or changing remote branches or tags. Approval for one action covers only that action. Flag any deployment a push or merge may trigger before asking for approval.
 - Preserve existing work. Get explicit approval before deleting files, branches, or tags, discarding changes, or rewriting history. This includes destructive `git reset`, `git clean`, and `git restore` operations, as well as `git commit --amend`, `git rebase`, and force-push. Identify what the operation will affect.
-- For an authorized PR, summarize the problem, solution, affected modules, impact, and checks.
+- New commit subjects use `<fix|add|remove> - <short description>`. Describe the result in the commit subject.
+- For an authorized PR, use a concise title and link the issue if there is one. Summarize the problem, solution, affected components, impact, and checks. Where applicable, describe effects on consumers, defaults, resource identity, compatibility, required migrations, and gaps in compatibility or deployment checks.
 
 ## Permissions and environments
 
