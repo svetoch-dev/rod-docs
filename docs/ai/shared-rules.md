@@ -21,6 +21,8 @@ Answer generic questions directly. For read-only Rod consultations, use steps 1 
 
 Fill the card from the user's request and repository evidence. Reference applicable instructions without repeating them. Ask only for missing information or a decision on a conflict that materially affects the card or plan.
 
+Before asking for approval, the Planner checks that the card supports an executable plan. The card is ready when it names a concrete outcome and a check that shows whether it was achieved, identifies the affected repository, module, and environment where relevant, and states the applicable constraints. Resolve gaps from repository evidence and make routine implementation choices within scope. Ask the user to resolve any remaining uncertainty that could change the accepted outcome, scope, compatibility, affected environments, or required approvals.
+
 ## Working repository layout
 
 Use these five sections in the working repository's root `AGENTS.md`.
