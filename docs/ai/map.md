@@ -1,16 +1,13 @@
 # Rod context map
 
-```text
-rod-docs  [you are here] — shared rules, map, registry, documentation
-consuming repository   — product code, environment configuration, dependency refs
-├─ GitHub Actions       — CI entry points in `.github/workflows/`
-├─ bazel-lib            — shared build targets and macros
-├─ tf-modules           — reusable Terraform infrastructure modules
-└─ helm-charts          — shared Kubernetes charts and Argo CD App-of-Apps templates
-```
+This map shows how a consuming repository uses the shared Rod components.
 
-Resolve external tooling dependencies from the affected repository's dependency declarations.
+| Consumer → shared component | What flows between them |
+|---|---|
+| Product build → `bazel-lib` | The product supplies configuration and templates. Shared Bazel macros generate files and define build and infrastructure targets in the product. |
+| Product Terraform root → `tf-modules` | The root selects reusable modules through `source`, supplies arguments, and reads their declared outputs. |
+| Argo CD → `helm-charts` | Argo CD renders shared charts with product environment configuration and values to produce Applications and Kubernetes manifests. |
 
-Use the [repository registry](repositories.md) to open the owner repository and its instructions at the relevant ref. For product configuration, CI workflows, or dependency selection, start in the consuming repository. For shared code, use the module repository's own instructions and documentation.
+Start in the consuming repository for product configuration, GitHub Actions workflows, and dependency selection. Use the [repository registry](repositories.md) to find the owner of shared code and its instructions. Resolve external tooling from the affected repository's dependency declarations.
 
-Each module repository's local map should use the same node names, move `[you are here]` to that repository, and point to its task entry paths. The local `AGENTS.md` links to the [shared rules](shared-rules.md) and repository navigation at the selected `rod-docs` ref.
+Link to this map and the [shared rules](shared-rules.md) from `Shared Rod context` in the local `AGENTS.md`. Keep paths and task entry points for the repository itself in its local map.
