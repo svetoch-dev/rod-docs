@@ -4,7 +4,7 @@
 
 Answer generic questions directly. For read-only Rod consultations, use steps 1 and 2 to ground the answer in relevant repository context. For any requested edit, complete steps 1–3 before editing, then follow steps 4 and 5.
 
-1. Read the working repository's root `AGENTS.md` and the shared context at its `rod-docs` tag. Inspect the branch and working tree. Use the [map](map.md) and [registry](repositories.md) to find the owner of the change.
+1. Read the working repository's root `AGENTS.md` and the shared context at the `rod-docs` ref it names. Inspect the branch and working tree. Use the [map](map.md) and [registry](repositories.md) to find the owner of the change.
 2. Resolve dependency refs from the working repository. Read the affected directories' instructions, any applicable skill, and the relevant code at those refs. If required instructions are unavailable, pause work that depends on them. Flag conflicts between instructions and code at the selected ref.
 3. Prefill the [task card](#task-card). Use the [Planner → Executor → Critic workflow](#planner--executor--critic) when its conditions apply. Ground the Planner's plan in repository evidence and check affected interfaces and consumers. Send the completed card and plan together to the user and obtain explicit approval before editing. Ask before expanding an agreed scope.
 4. Make the smallest change that meets the goal. Reuse existing modules and patterns, preserve user edits and compatible interfaces, and keep product configuration in the consuming repository.
@@ -25,13 +25,13 @@ Fill the card from the user's request and repository evidence. Reference applica
 
 Use these five sections in the working repository's root `AGENTS.md`.
 
-- **Shared Rod context** — Pin a `rod-docs` tag and direct agents to read the shared rules and repository navigation at that tag. Point to shared skills at the same tag for applicable procedures.
+- **Shared Rod context** — Name the `rod-docs` ref and direct agents to the shared rules and repository navigation there. Point to shared skills at the same ref for applicable procedures. Use the authorized context branches until release tags are chosen. Choose the tags and update the links before release.
 - **Purpose** — State what the repository owns.
 - **Repository map** — Point to the paths and local instructions for common tasks.
 - **Local rules** — Record repository-wide constraints that agents need while working here.
 - **Checks** — Give commands for the relevant local checks and when to run them.
 
-Keep the root guide short. Put usage and parameter details in the nearest README and additional directory-specific rules in a module `AGENTS.md` where needed. Read common rules from the pinned shared source.
+Keep the root guide short. Put usage and parameter details in the nearest README and additional directory-specific rules in a module `AGENTS.md` where needed. Read common rules from the selected shared ref.
 
 ## KISS and YAGNI
 
