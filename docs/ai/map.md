@@ -1,11 +1,8 @@
-# Rod template map
+# Rod context map
 
 ```text
 rod-docs  [you are here] — shared rules, map, registry, documentation
-rod                     — public reference template
-└─ consuming repository — product code, environment configuration, dependency refs
-
-rod / consuming repository
+consuming repository   — product code, environment configuration, dependency refs
 ├─ GitHub Actions       — CI entry points in `.github/workflows/`
 ├─ bazel-lib            — shared build targets and macros
 ├─ tf-modules           — reusable Terraform infrastructure modules
