@@ -8,11 +8,11 @@ rod                     — public reference template
 rod / consuming repository
 ├─ GitHub Actions       — CI entry points in `.github/workflows/`
 ├─ bazel-lib            — shared build targets and macros
-├─ rules_tf             — external Bazel rules for Terraform
-├─ rules_bin_tools      — external Bazel rules for executable tools
 ├─ tf-modules           — reusable Terraform infrastructure modules
 └─ helm-charts          — shared Kubernetes charts and Argo CD App-of-Apps templates
 ```
+
+Resolve external tooling dependencies from the affected repository's dependency declarations.
 
 Use the [repository registry](repositories.md) to open the owner repository and its instructions at the relevant ref. For product configuration, CI workflows, or dependency selection, start in the consuming repository. For shared code, use the module repository's own instructions and documentation.
 
