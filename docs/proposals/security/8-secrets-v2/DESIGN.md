@@ -40,43 +40,8 @@ The application consists of two Go services, **Generator** and **Supplier**, plu
 
 ## 4. Architecture
 
-```text
-                         +---------------------+
-                         | Web frontend        |
-                         | (served by Generator)|
-                         +----------+----------+
-                                    |
-                                    | REST
-                                    v
-                         +---------------------+
-                         | Generator           |
-                         | - validate inputs   |
-                         | - generate values   |
-                         | - encrypt           |
-                         | - write CR          |
-                         +----------+----------+
-                                    |
-                                    v
-   +------------------- Kubernetes API --------------------------+
-   | SecretGenerator     SecretEngine                            |
-   | EncryptedSecret  SecretReceiver                              |
-   +----------------------------+--------------------------------+
-                                |
-                         +------v--------------------+
-                         | Supplier                  |
-                         |                           |
-                         | Controller: push delivery |
-                         | HTTP API: caller delivery |
-                         +-----+----------------+----+
-                               |                |
-                   Push receivers           Caller requests
-                               |                |
-                     +---------v---+     +------v-----------+
-                     | K8s Secret /|     | Init container / |
-                     | GCP Secret  |     | workload         |
-                     | Manager /...|     | Bearer SA token  |
-                     +-------------+     +------------------+
-```
+
+![architecture](architecture.png)
 
 Encryption and decryption implementations are shared Go packages. Supplier separates reconciliation of push destinations from synchronous HTTP serving of Caller receivers, even if both run within the same process.
 
