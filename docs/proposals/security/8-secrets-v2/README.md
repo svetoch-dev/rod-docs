@@ -171,7 +171,18 @@ Reconciliation will be idempotent and support retries, synchronization status re
 
 ## Benefits
 
+- **Fewer copies of secret values.** Secrets created and managed entirely through Generator stay out of Terraform state, saved plans, and CI environment variables.
+- **Simpler secret management.** Users can enter values or generate random credentials through the web frontend. The frontend and Generator use the same schema to validate inputs.
+- **Explicit access grants.** Administrators can review which ServiceAccounts can retrieve each secret by inspecting its `Caller` receivers.
+- **Flexible delivery.** Existing applications can keep reading native Kubernetes Secrets. Applications that use `Caller` can retrieve values on demand without storing a decrypted copy in a Kubernetes Secret.
 
+## Trade-offs
+
+- **Additional services to operate.** The platform team must deploy, monitor, and upgrade Generator, Supplier, and the four CRDs.
+- **Availability requirements.** A workload that fetches secrets at startup may be unable to start if Supplier, the TokenReview API, or the private identity is unavailable.
+- **Key recovery.** Restoring an `EncryptedSecret` from backup requires the corresponding private age identity. Operators must protect and test recovery of both.
+- **Destination access controls.** Once Supplier pushes a value to a Kubernetes Secret or Google Cloud Secret Manager, that destination's permissions determine who can read the copy.
+- **Migration effort.** Operators must transfer ownership of existing Secrets from Terraform to Supplier without interrupting applications. Historical state snapshots and saved plans may still contain previous values.
 
 ## Design Details
 
