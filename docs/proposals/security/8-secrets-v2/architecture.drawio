@@ -1,0 +1,174 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="secret-architecture" name="Secrets Management Architecture">
+    <mxGraphModel dx="1828" dy="1062" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1220" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=28;fontStyle=1;fontColor=#0f172a;" value="&lt;b&gt;Secrets Management — Proposed Architecture&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="1780" x="30" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;fontSize=14;fontColor=#475569;" value="Single Go codebase / image: &lt;b&gt;secrets-manager generator&lt;/b&gt; and &lt;b&gt;secrets-manager supplier&lt;/b&gt;  •  EncryptedSecret is ciphertext-only" vertex="1">
+          <mxGeometry height="30" width="1780" x="30" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#94a3b8;strokeWidth=2;dashed=1;dashPattern=6 4;fontSize=17;fontStyle=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=12;fontColor=#475569;" value="&lt;b&gt;GENERATION&lt;/b&gt;" vertex="1">
+          <mxGeometry height="410" width="465" x="40" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="k8s_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#94a3b8;strokeWidth=2;dashed=1;dashPattern=6 4;fontSize=17;fontStyle=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=12;fontColor=#475569;" value="&lt;b&gt;KUBERNETES API / etcd&lt;/b&gt;" vertex="1">
+          <mxGeometry height="670" width="735" x="540" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="sup_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#94a3b8;strokeWidth=2;dashed=1;dashPattern=6 4;fontSize=17;fontStyle=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=12;fontColor=#475569;" value="&lt;b&gt;SUPPLY &amp;amp; DELIVERY&lt;/b&gt;" vertex="1">
+          <mxGeometry height="670" width="500" x="1310" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#94a3b8;strokeWidth=2;dashed=1;dashPattern=6 4;fontSize=17;fontStyle=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=12;fontColor=#475569;" value="&lt;b&gt;EXTERNAL / RUNTIME&lt;/b&gt;" vertex="1">
+          <mxGeometry height="280" width="1770" x="40" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="front" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;" value="&lt;b&gt;Web Frontend&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;dynamic form from SecretGenerator.spec.schema&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="365" x="90" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="generator" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;" value="&lt;b&gt;Generator (Go)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;validate • generate • encrypt&lt;br/&gt;REST API + embedded frontend&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="365" x="90" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="sg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#f3e8ff;strokeColor=#9333ea;fontColor=#581c87;" value="&lt;b&gt;SecretGenerator&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;KeyValue / Random + schema&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="290" x="585" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="se" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#f3e8ff;strokeColor=#9333ea;fontColor=#581c87;" value="&lt;b&gt;SecretEngine&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;immutable spec • age public recipient&lt;br/&gt;identity source: Bucket / K8s Secret&lt;/font&gt;" vertex="1">
+          <mxGeometry height="115" width="305" x="920" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="es" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" value="&lt;b&gt;EncryptedSecret&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;engineRef + encryptedData&lt;br/&gt;ciphertext only&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="290" x="585" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="sr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" value="&lt;b&gt;SecretReceiver&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;privileged-managed access grant&lt;br/&gt;Caller / KubernetesSecret / GCP&lt;/font&gt;" vertex="1">
+          <mxGeometry height="115" width="305" x="920" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="authapi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#0f172a;" value="&lt;b&gt;Kubernetes TokenReview API&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;validates ServiceAccount JWT&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="300" x="775" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="supplier" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;" value="&lt;b&gt;Supplier (Go)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;shared decryption implementation&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="410" x="1355" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="controller" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;" value="&lt;b&gt;Controller&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;reconcile push receivers on changes&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="195" x="1345" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="http" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;" value="&lt;b&gt;HTTP API&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;TokenReview + receiver grant&lt;br/&gt;decrypt on demand&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="195" x="1575" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="httpendpoint" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#f97316;fontSize=13;fontColor=#7c2d12;" value="&lt;b&gt;GET&lt;/b&gt; /api/v1/namespaces/{ns}/secrets/{name}" vertex="1">
+          <mxGeometry height="56" width="365" x="1380" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="identity" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#0f172a;" value="&lt;b&gt;age Private Identity&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Bucket OR Kubernetes Secret&lt;br/&gt;read by Supplier only&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="345" x="115" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="caller" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;" value="&lt;b&gt;Application / Init Container&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Caller receiver • SA bearer token&lt;br/&gt;receives plaintext over HTTPS&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="360" x="610" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="ksecret" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#0f172a;" value="&lt;b&gt;Kubernetes Secret&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;opt-in plaintext destination&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="290" x="1090" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="gcp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#0f172a;" value="&lt;b&gt;GCP Secret Manager&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px&quot;&gt;optional push destination&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="290" x="1460" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="front" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="generator" value="create / update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="sg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="generator" value="input schema / rules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="340" />
+              <mxPoint x="480" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="se" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="generator" value="public recipient">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="360" />
+              <mxPoint x="500" y="360" />
+              <mxPoint x="500" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="generator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="es" value="write ciphertext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" value="watch / read">
+          <mxGeometry relative="1" x="0.1159" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="560" />
+              <mxPoint x="1310" y="560" />
+              <mxPoint x="1310" y="250" />
+            </Array>
+            <mxPoint x="730" y="520" as="sourcePoint" />
+            <mxPoint x="1355" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="sr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="supplier" value="watch / read">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="487.5" />
+              <mxPoint x="1260" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="se" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="supplier" value="read config">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="180" />
+              <mxPoint x="1300" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="supplier" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="controller" value="push reconciliation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="supplier" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="http" value="pull requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="http" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="authapi" value="TokenReview">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1570" y="710" />
+              <mxPoint x="1090" y="710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="caller" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="http" value="HTTPS + bearer JWT">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="865" />
+              <mxPoint x="1775" y="865" />
+              <mxPoint x="1775" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="supplier" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="identity" value="read private key (runtime)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1310" y="810" />
+              <mxPoint x="465" y="810" />
+              <mxPoint x="465" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="controller" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="ksecret" value="push decrypted">
+          <mxGeometry relative="1" x="-0.1537" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="660" />
+              <mxPoint x="1235" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="controller" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" target="gcp" value="push decrypted">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1510" y="850" />
+              <mxPoint x="1640" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=13;fontColor=#334155;" value="&lt;b&gt;Security boundaries&lt;/b&gt;  • Generator encrypts with public recipient • Supplier alone accesses private identity • Caller receivers decrypt only per authorized request • Native K8s Secret destinations are explicit opt-in." vertex="1">
+          <mxGeometry height="48" width="1700" x="70" y="1135" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

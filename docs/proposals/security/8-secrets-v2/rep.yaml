@@ -1,0 +1,15 @@
+title: Secrets management v2
+rep-number: 8
+authors:
+  - "@ggramal"
+component: security
+status:
+  name: implementable
+  emoji: 🟢
+creation-date: 28.12.2026
+reviewers:
+  - "@dmitry231187"
+  - "@CyberCuCuber"
+approvers:
+  - "@dmitry231187"
+  - "@CyberCuCuber"
